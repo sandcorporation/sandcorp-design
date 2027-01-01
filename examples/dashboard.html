@@ -1071,11 +1071,15 @@ v.item == "우유"</textarea>
           ),
         );
       // 배경 막을 누르면 닫는다(서랍 바깥 클릭)
-      document.querySelectorAll("dialog").forEach((d) =>
+      // 안에서 누르고 밖에서 놓아도 click 은 dialog 로 가므로, 누른 곳과 놓은 곳도 본다
+      document.querySelectorAll("dialog").forEach((d) => {
+        let down, up;
+        d.addEventListener("pointerdown", (e) => (down = e.target));
+        d.addEventListener("pointerup", (e) => (up = e.target));
         d.addEventListener("click", (e) => {
-          if (e.target === d) d.close();
-        }),
-      );
+          if (e.target === d && down === d && up === d) d.close();
+        });
+      });
       const params = new URLSearchParams(location.search);
       if (params.has("open")) document.getElementById(params.get("open"))?.showModal();
 
