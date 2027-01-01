@@ -116,7 +116,7 @@ echo "${TAG}" > "${DEST}/VERSION"
 
 CSS만 싣는다. 동작은 앱이 이렇게 붙인다(견본 `examples/dashboard.html` 끝의 스크립트가 예).
 
-- **서랍·확인 상자**: 네이티브 `<dialog>`를 `showModal()`로 연다. 그러면 브라우저가 포커스를 상자 안 첫 요소(또는 `autofocus`)로 옮기고, 밖으로 나가지 않게 가두고, **Esc로 닫고**, 닫으면 연 단추로 포커스를 돌려준다. 닫기 단추는 `<form method="dialog">` 안에 두면 JS가 필요 없다. 배경 막을 눌러 닫으려면 `dialog`의 `click`에서 `e.target === dialog`일 때 `close()`. 확인 상자는 안전한 쪽(취소)에 `autofocus`.
+- **서랍·확인 상자**: 네이티브 `<dialog>`를 `showModal()`로 연다. 그러면 브라우저가 포커스를 상자 안 첫 요소(또는 `autofocus`)로 옮기고, 밖으로 나가지 않게 가두고, **Esc로 닫고**, 닫으면 연 단추로 포커스를 돌려준다. 닫기 단추는 `<form method="dialog">` 안에 두면 JS가 필요 없다. 배경 막을 눌러 닫으려면 누른 곳(`pointerdown`)·놓은 곳(`pointerup`)·`click`의 target이 모두 `dialog`일 때만 `close()`. `click`만 보면 안에서 누르고 밖에서 놓은 경우(글자 끌어 고르기)에도 닫힌다. 확인 상자는 안전한 쪽(취소)에 `autofocus`.
 - **탭**: `.sc-tabs`는 링크 탭이라 Tab 키로 차례로 간다(화살표 이동이 필요 없다). 한 페이지 안에서 패널을 바꾸는 탭이 필요하면 `role="tablist"`/`tab`/`tabpanel`과 좌우 화살표·`aria-selected`를 앱이 붙인다(스타일은 `aria-current`와 같게 맞출 것).
 - **줄 펼침**: 여는 단추에 `aria-expanded`, `aria-controls="<펼친 tr id>"`. 펼친 뒤 첫 입력으로 포커스를 옮기고, Esc로 접으면 단추로 돌려준다.
 - **칩·스위치**: 칩은 `<button aria-pressed>`, 스위치는 `role="switch"` 체크박스 — 스페이스로 바뀐다.
